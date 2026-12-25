@@ -1,0 +1,38 @@
+.course-icon {
+  display: inline-block;
+  inline-size: 1.12em;
+  block-size: 1.12em;
+  color: var(--teal);
+  vertical-align: middle;
+}
+
+.course-icon--section {
+  margin-inline-end: .4em;
+  flex: none;
+}
+
+:is(h2, h3):has(> .course-icon--section) {
+  display: flex;
+  align-items: center;
+}
+
+.navlist button {
+  column-gap: 5px;
+}
+
+.navlist button > .n {
+  flex-basis: 2ch;
+}
+
+.chapter-label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-inline-size: 0;
+}
+
+.course-icon--chapter {
+  inline-size: 17px;
+  block-size: 17px;
+  flex: none;
+}

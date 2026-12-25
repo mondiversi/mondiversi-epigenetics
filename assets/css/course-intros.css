@@ -1,0 +1,33 @@
+.first-steps-illustration {
+  margin: 1rem 0 .25rem;
+}
+
+.first-steps-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+}
+
+.first-steps-lead > div + div {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1rem;
+  margin-block-start: 1.25rem;
+}
+
+.quiz-topic {
+  margin-block: 1.4rem .65rem;
+}
+
+.course-case-study {
+  border-inline-start: .22rem solid var(--teal);
+}
+
+.course-case-study details {
+  margin-block: .8rem;
+}
+
+.course-case-study summary {
+  cursor: pointer;
+  font-weight: 600;
+}

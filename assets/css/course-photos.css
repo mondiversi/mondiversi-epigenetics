@@ -1,0 +1,110 @@
+.hero.course-cover,
+.introhero.course-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-block-size: clamp(15rem, 27vw, 23rem);
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  background: #10182b;
+  color: #f8fbff;
+}
+
+.course-cover-image,
+.course-cover::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.course-cover-image {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.course-cover::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #0b1425f7, #0b1425ed 26%, #0b1425ca 52%, #0b142538);
+}
+
+[dir="rtl"] .course-cover::after {
+  background: linear-gradient(270deg, #0b1425f7, #0b1425ed 26%, #0b1425ca 52%, #0b142538);
+}
+
+.course-cover :is(h1, p, .subtitle, .research-date, .level-hint) {
+  color: #f8fbff;
+  text-shadow: 0 1px 3px #000b;
+}
+
+.course-cover .kicker {
+  color: #d7eaff;
+  background: none;
+}
+
+.course-cover :is(p, h1) {
+  max-inline-size: 41rem;
+  overflow-wrap: anywhere;
+}
+
+html .course-cover a {
+  color: #c3e6ff;
+}
+
+.course-photo-credit {
+  display: block;
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.course-cover + .course-photo-credit {
+  margin: -.3rem .1rem .85rem;
+  text-align: end;
+}
+
+.course-photo-credit a {
+  color: inherit;
+}
+
+.course-context-photo {
+  margin: 1.25rem 0 .25rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface2);
+}
+
+.course-context-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: scale-down;
+  background: #10182b;
+}
+
+.course-context-photo[data-science-photo] img {
+  aspect-ratio: auto;
+  max-block-size: min(60vh, 36rem);
+  object-fit: contain;
+  background: #eef1f7;
+}
+
+.course-context-photo figcaption {
+  padding: .8rem 1rem;
+  color: var(--ink);
+}
+
+.course-context-photo .course-photo-credit {
+  margin-block-start: .25rem;
+}
+
+@media (max-width: 600px) {
+  .course-cover::after, [dir="rtl"] .course-cover::after {
+    background: linear-gradient(0deg, #0b1425fa, #0b1425dd 56%, #0b142568);
+  }
+}
