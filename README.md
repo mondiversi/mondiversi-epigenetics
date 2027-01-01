@@ -1,10 +1,10 @@
 # Epigenetics & Cellular Reprogramming
 
-**[Start the interactive course](https://mondiversi.github.io/mondiversi-epigenetics/)** · [English lessons](https://mondiversi.github.io/mondiversi-epigenetics/en/) · [Mondiversi](https://www.mondiversi.me/)
+**[Start the interactive course](https://epigenetics.mondiversi.me/)** · [English lessons](https://epigenetics.mondiversi.me/en/) · [Mondiversi](https://www.mondiversi.me/)
 
 Why can a skin cell and a neuron use the same DNA so differently? Follow a strand of DNA from the nucleosome to the nucleus, explore how cells remember their identity and examine the evidence for cellular reprogramming.
 
-[![Epigenetics and cellular reprogramming course](assets/images/social/en/introduction.jpg)](https://mondiversi.github.io/mondiversi-epigenetics/)
+[![Epigenetics and cellular reprogramming course](assets/images/social/en/introduction.jpg)](https://epigenetics.mondiversi.me/)
 
 ## Explore the course
 
@@ -12,12 +12,12 @@ The introduction and 22 lessons combine diagrams, simulations, case studies and 
 
 | Question | Lesson |
 | --- | --- |
-| How does DNA fit in the nucleus? | [Histones and nucleosomes](https://mondiversi.github.io/mondiversi-epigenetics/en/lesson-01-histones-and-nucleosomes.html) |
-| What does methylation change? | [DNA methylation](https://mondiversi.github.io/mondiversi-epigenetics/en/lesson-02-dna-methylation.html) |
-| How does a cell keep its identity? | [Gene regulation and cell identity](https://mondiversi.github.io/mondiversi-epigenetics/en/lesson-11-gene-regulation-and-cell-identity.html) |
-| What changes as cells age? | [Epigenetic drift](https://mondiversi.github.io/mondiversi-epigenetics/en/lesson-13-epigenetic-drift-and-aging.html) |
-| How does partial reprogramming work? | [OSK](https://mondiversi.github.io/mondiversi-epigenetics/en/lesson-14-osk-reprogramming.html) |
-| How does genome editing differ from reprogramming? | [The final lesson](https://mondiversi.github.io/mondiversi-epigenetics/en/lesson-21-genome-editing-and-cell-reprogramming.html) |
+| How does DNA fit in the nucleus? | [Histones and nucleosomes](https://epigenetics.mondiversi.me/en/lesson-01-histones-and-nucleosomes.html) |
+| What does methylation change? | [DNA methylation](https://epigenetics.mondiversi.me/en/lesson-02-dna-methylation.html) |
+| How does a cell keep its identity? | [Gene regulation and cell identity](https://epigenetics.mondiversi.me/en/lesson-11-gene-regulation-and-cell-identity.html) |
+| What changes as cells age? | [Epigenetic drift](https://epigenetics.mondiversi.me/en/lesson-13-epigenetic-drift-and-aging.html) |
+| How does partial reprogramming work? | [OSK](https://epigenetics.mondiversi.me/en/lesson-14-osk-reprogramming.html) |
+| How does genome editing differ from reprogramming? | [The final lesson](https://epigenetics.mondiversi.me/en/lesson-21-genome-editing-and-cell-reprogramming.html) |
 
 Use the share control to link to a specific section. The language folders also contain readable HTML chapters for visitors with JavaScript disabled. Progress is stored locally in the browser.
 
@@ -31,7 +31,7 @@ This course is for education. Research hypotheses and experimental interventions
 
 The course detects the browser language, falls back to English and remembers manual selections. Choose automatic, light or dark display mode. Preferences are stored per browser and website.
 
-[English](https://mondiversi.github.io/mondiversi-epigenetics/en/index.html) · [Italiano](https://mondiversi.github.io/mondiversi-epigenetics/it/index.html) · [العربية](https://mondiversi.github.io/mondiversi-epigenetics/ar/index.html) · [Deutsch](https://mondiversi.github.io/mondiversi-epigenetics/de/index.html) · [Ελληνικά](https://mondiversi.github.io/mondiversi-epigenetics/el/index.html) · [Español](https://mondiversi.github.io/mondiversi-epigenetics/es/index.html) · [فارسی](https://mondiversi.github.io/mondiversi-epigenetics/fa/index.html) · [Français](https://mondiversi.github.io/mondiversi-epigenetics/fr/index.html) · [עברית](https://mondiversi.github.io/mondiversi-epigenetics/he/index.html) · [हिन्दी](https://mondiversi.github.io/mondiversi-epigenetics/hi/index.html) · [Bahasa Indonesia](https://mondiversi.github.io/mondiversi-epigenetics/id/index.html) · [日本語](https://mondiversi.github.io/mondiversi-epigenetics/ja/index.html) · [한국어](https://mondiversi.github.io/mondiversi-epigenetics/ko/index.html) · [Nederlands](https://mondiversi.github.io/mondiversi-epigenetics/nl/index.html) · [Polski](https://mondiversi.github.io/mondiversi-epigenetics/pl/index.html) · [Português](https://mondiversi.github.io/mondiversi-epigenetics/pt/index.html) · [Русский](https://mondiversi.github.io/mondiversi-epigenetics/ru/index.html) · [Kiswahili](https://mondiversi.github.io/mondiversi-epigenetics/sw/index.html) · [Türkçe](https://mondiversi.github.io/mondiversi-epigenetics/tr/index.html) · [简体中文](https://mondiversi.github.io/mondiversi-epigenetics/zh/index.html)
+[English](https://epigenetics.mondiversi.me/en/index.html) · [Italiano](https://epigenetics.mondiversi.me/it/index.html) · [العربية](https://epigenetics.mondiversi.me/ar/index.html) · [Deutsch](https://epigenetics.mondiversi.me/de/index.html) · [Ελληνικά](https://epigenetics.mondiversi.me/el/index.html) · [Español](https://epigenetics.mondiversi.me/es/index.html) · [فارسی](https://epigenetics.mondiversi.me/fa/index.html) · [Français](https://epigenetics.mondiversi.me/fr/index.html) · [עברית](https://epigenetics.mondiversi.me/he/index.html) · [हिन्दी](https://epigenetics.mondiversi.me/hi/index.html) · [Bahasa Indonesia](https://epigenetics.mondiversi.me/id/index.html) · [日本語](https://epigenetics.mondiversi.me/ja/index.html) · [한국어](https://epigenetics.mondiversi.me/ko/index.html) · [Nederlands](https://epigenetics.mondiversi.me/nl/index.html) · [Polski](https://epigenetics.mondiversi.me/pl/index.html) · [Português](https://epigenetics.mondiversi.me/pt/index.html) · [Русский](https://epigenetics.mondiversi.me/ru/index.html) · [Kiswahili](https://epigenetics.mondiversi.me/sw/index.html) · [Türkçe](https://epigenetics.mondiversi.me/tr/index.html) · [简体中文](https://epigenetics.mondiversi.me/zh/index.html)
 
 ## Run locally
 

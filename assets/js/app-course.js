@@ -553,7 +553,7 @@ function routeChanged() {
 window.addEventListener('popstate',routeChanged);window.addEventListener('hashchange',routeChanged);
 const readerPaths = ["","lesson-00-dna-fundamentals.html","lesson-01-histones-and-nucleosomes.html","lesson-02-dna-methylation.html","lesson-03-histone-acetylation.html","lesson-04-histone-methylation.html","lesson-05-histone-modifications.html","lesson-06-histone-variants.html","lesson-07-chromatin-organization.html","lesson-08-non-coding-rna.html","lesson-09-promoters-enhancers-silencers.html","lesson-10-transcription-factors.html","lesson-11-gene-regulation-and-cell-identity.html","lesson-12-epigenetic-inheritance.html","lesson-13-epigenetic-drift-and-aging.html","lesson-14-osk-reprogramming.html","lesson-15-sinclair-observer.html","lesson-16-gene-regulation-questions.html","lesson-17-er-100-and-vision.html","lesson-18-triple-helix-science-and-the-brain.html","lesson-19-chemical-reprogramming.html","lesson-20-crispr-and-genome-editing.html","lesson-21-genome-editing-and-cell-reprogramming.html"];
 function socialShare12() {
-  const url = new URL(lang + '/' + readerPaths[current + 2], location.protocol === 'file:' ? 'https://mondiversi.github.io/mondiversi-epigenetics/' : location.href);
+  const url = new URL(lang + '/' + readerPaths[current + 2], location.protocol === 'file:' ? 'https://epigenetics.mondiversi.me/' : location.href);
   url.hash = routeHash();
   return url.href;
 }
