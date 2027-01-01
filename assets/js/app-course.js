@@ -17,7 +17,7 @@ const store = savedStudy || readStudy('epigenetics-v2') || readStudy('epigenetic
 const lessonCount = 22;
 const firstEditingChapter = 19;
 const validDone=a=>new Set((Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=-1&&n<lessonCount-1));
-const supportedLanguages=new Set(["ar", "zh", "ko", "he", "fr", "ja", "el", "hi", "id", "en", "it", "nl", "fa", "pl", "pt", "ru", "es", "sw", "de", "tr"]);
+const supportedLanguages=new Set(["ar", "de", "el", "en", "es", "fa", "fr", "he", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "ru", "sw", "tr", "zh"]);
 function browserLanguage() {
   const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
   return preferred
