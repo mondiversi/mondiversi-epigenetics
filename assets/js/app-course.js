@@ -596,9 +596,29 @@ function localizeCourse() {
     localization.lookup(lang, tr('Epigenetica','Epigenetics'));
 }
 
+// Pin the selected chapter when navigation is rebuilt or localized.
+// The reading pane has its own section and scroll restoration.
+function preserveChapterIndex() {
+  const panel = $('sidebar');
+  if (!panel.clientHeight || !$('nav').childElementCount) return () => {};
+  panel.style.overflowAnchor = 'none';
+  const selector = '[data-ch="' + current + '"]';
+  const old = panel.querySelector(selector);
+  const top = panel.scrollTop;
+  const y = old && old.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+  return () => {
+    panel.scrollTop = top;
+    const row = panel.querySelector(selector);
+    if (row && old && y >= 0 && y < panel.clientHeight) {
+      panel.scrollTop += row.getBoundingClientRect().top - panel.getBoundingClientRect().top - y;
+    }
+  };
+}
+
 const renderCourse = render;
 let localeRevision = 0;
 render = function () {
+  const restoreIndex = preserveChapterIndex();
   const revision = ++localeRevision;
   const code = lang;
   if (current >= firstEditingChapter) {
@@ -613,6 +633,7 @@ render = function () {
   window.coursePhotos?.decorate($('content'), current, code);
   window.courseDiagram7?.attach($('content'), current + 1, code);
   localizeCourse();
+  restoreIndex();
   const needsCore = !window.EPI_PACKS[code] && window.EPI_PACK_MANIFEST.includes(code);
   const needsFirstSteps = !window.EPI_FIRST_STEPS[code];
   if (needsCore || needsFirstSteps) {
