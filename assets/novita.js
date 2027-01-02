@@ -1,4 +1,4 @@
-/* Mondiversi · the current editorial batch has no expiry or read state. */
+/* Mondiversi · 14 calendar days, unaffected by reading history. */
 (() => {
   'use strict';
   const config={"id":"epigenetics","projects":{"epigenetics":{"root":"https://epigenetics.mondiversi.me/","view":"chapters","items":[],"published":"2026-12-25","edition":"2026-12-25"}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]},"resources":{"selector":".hero.course-cover .reader-actions, #content .introhero .intro-actions","urls":{"it":"https://www.youtube.com/watch?v=hGkUgwUxFwI","en":"https://www.youtube.com/watch?v=hzH_PCZ0pRU"},"labels":{"it":"Guarda il corso","en":"Watch the course","ar":"شاهد الدورة","de":"Kurs ansehen","el":"Δες το μάθημα","es":"Ver el curso","fa":"تماشای دوره","fr":"Regarder le cours","he":"צפו בקורס","hi":"पाठ्यक्रम देखें","id":"Tonton kursus","ja":"講座を視聴","ko":"강좌 보기","nl":"Bekijk de cursus","pl":"Obejrzyj kurs","pt":"Assistir ao curso","ru":"Смотреть курс","sw":"Tazama kozi","tr":"Kursu izle","zh":"观看课程"}}};
@@ -100,6 +100,23 @@
       time.textContent=new Intl.DateTimeFormat(l,{day:'numeric',month:'long',year:'numeric',calendar:'gregory',timeZone:'UTC'}).format(new Date(time.dateTime+'T12:00:00Z'));
     }
   }
+  // Compare calendar dates, independently of daylight saving changes.
+  function isRecent(project){
+    if(!project.items.length)return false;
+    const now=new Date();
+    const day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+    const age=(day-Date.parse((project.edition||project.published)+'T00:00:00Z'))/86400000;
+    return age>=0 && age<14;
+  }
+  function clearNews(host){
+    host.querySelectorAll('.md-news,.md-spark,.md-news-mini').forEach(n=>n.remove());
+    host.querySelectorAll('.md-changed,.md-latest').forEach(n=>n.classList.remove('md-changed','md-latest'));
+  }
+  function midnight(){
+    const now=new Date(), next=new Date(now);
+    next.setHours(24,0,0,0);
+    setTimeout(()=>{sync();midnight()},next.getTime()-now.getTime()+50);
+  }
   // Bind a single resource to each course landing page, including client-side navigation.
   function resources(l){
     const data=config.resources;
@@ -141,7 +158,14 @@
         const card=find('.featured-'+id),head=card&&find('.featured-card-top',card);
         if(!card)continue;
         edition(head||card,p,l);
-        if(!p.items.length)continue;
+        if(!isRecent(p)){
+          clearNews(card);
+          if(card.hasAttribute('data-news-base')){
+            card.href=new URL((p.language||l)+'/index.html',p.root).href;
+            card.removeAttribute('data-news-base');
+          }
+          continue;
+        }
         const dest=new URL((p.language||l)+'/'+p.items[0],p.root).href;
         const name=find('.featured-name',card)?.textContent||'';
         if(head)badge(head,dest,word,word+' · '+name);
@@ -151,7 +175,10 @@
           let b=find('.md-news-mini',kind);
           if(!b){b=el('span','md-news-mini');kind.append(b)}
           if(b.textContent!==word)b.textContent=word;
-          if(card.href!==dest)card.href=dest;
+          if(card.href!==dest){
+            card.dataset.newsBase=card.href;
+            card.href=dest;
+          }
         }
       }
       return;
@@ -162,11 +189,13 @@
     if(location.protocol!=='file:'&&base.origin!==location.origin){
       base.protocol=location.protocol;base.host=location.host;
     }
-    const links=spec.items.map(item=>new URL((spec.language||l)+'/'+item,base).href);
+    const activeItems=isRecent(spec)?spec.items:[];
+    if(!activeItems.length)clearNews(document);
+    const links=activeItems.map(item=>new URL((spec.language||l)+'/'+item,base).href);
     if(links.length){
       const host=find('header .mv-tools')||find('header .toptools');
       if(host)badge(host,links[0],word,word);
-      const parts=spec.items.map(s=>s.split('#')[0].split('/').pop());
+      const parts=activeItems.map(s=>s.split('#')[0].split('/').pop());
       if(mode==='gold'&&Object.values(window.ORO?.pages||{}).some(p=>p.manual&&parts.includes(p.slug+'.html'))){
         spark(find('#nav a[data-go="manuale"]'),true,word);
       }
@@ -219,6 +248,8 @@
   }
   function start(){
     sync();
+    midnight();
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
     if(mode==='economy'&&!history.state?.['economy.sidebar.v1']&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
       const rail=find('#side'),active=find('#side a.md-latest[aria-current="page"]');
       if(rail&&active&&rail.clientHeight){
