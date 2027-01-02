@@ -27,8 +27,18 @@
       (parts.length === 3 || (parts.length === 4 && isPosition(parts[3])))) ||
       (parts.length === 4 && isPosition(parts[1]) && parts[2] === language && isMode(parts[3]));
   }
+  const open = new URLSearchParams(search).get('open');
+  // Keep the plain HTML reader available through the Chapters link and without JS.
+  if (open === '0') return;
   if (matches) {
     course.hash = hash;
+  } else if (isPosition(parts[0]) && parts.length === 1) {
+    course.hash += '/' + parts[0];
+  } else if (hash && open !== '1') {
+    // Let native in-page anchors continue to work.
+    return;
   }
-  if (matches || new URLSearchParams(search).get('open') === '1') location.replace(course.href);
+  // Old bookmarks and localized chapter URLs should open with the full course index.
+  if (location.protocol !== 'file:') course.pathname = course.pathname.replace(/index\.html$/, '');
+  location.replace(course.href);
 })();

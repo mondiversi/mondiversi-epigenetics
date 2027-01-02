@@ -496,7 +496,7 @@ function syncRoute(replace = false) {
   $('copyLink').title = tr('Copia un link con anteprima social','Copy a link with social preview');
   const readerLink = $('courseReaderLink');
   if (readerLink) {
-    readerLink.href = lang + (location.protocol === 'file:' ? '/index.html' : '/');
+    readerLink.href = lang + (location.protocol === 'file:' ? '/index.html' : '/') + '?open=0';
     readerLink.textContent = tr('Capitoli','Chapters');
   }
   $('shareFeedback').textContent = '';
