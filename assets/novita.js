@@ -75,19 +75,27 @@
     mark.title=word;mark.setAttribute('role','img');mark.setAttribute('aria-label',word);
     node.append(mark);
   }
-  function dates(heading,publication,revision,l,bylineTime=null){
+  // Use the source date when known. A project edition is never a page revision.
+  function dates(heading,key,l,sourceDate,sourceRevision,bylineTime=null){
+    const publication=sourceDate||spec.publications?.[key]||spec.published;
+    const revision=[sourceRevision,spec.revisions?.[key]].filter(Boolean).sort().pop();
     if(!heading||!publication)return;
     const token=[publication,revision,l].join('/');
     const existing=bylineTime?null:heading.nextElementSibling;
     if(existing?.classList.contains('md-dates')){
       if(existing.dataset.key===token)return;
+      if(!existing.dataset.key){
+        // Keep pre-rendered dates and the page's typography when already current.
+        const times=existing.querySelectorAll('time[datetime]');
+        if(times[0]?.dateTime===publication&&times[1]?.dateTime===(revision>publication?revision:undefined))return;
+      }
       existing.remove();
     }
     const meta=el(bylineTime?'span':'div','md-dates');meta.dataset.key=token;
     for(const [i,d]of [[1,publication],[2,revision]]){
       if(!d||i===2&&d<=publication)continue;
       const item=el('span','md-date'),time=document.createElement('time');
-      time.dateTime=d;time.textContent=d;item.append(config.labels[l][i]+' ',time);meta.append(item);
+      time.dir='auto';time.dateTime=d;time.textContent=d;item.append(config.labels[l][i]+' ',time);meta.append(item);
     }
     if(bylineTime)bylineTime.replaceWith(meta);
     else heading.after(meta);
@@ -226,23 +234,34 @@
       const slug=active?.dataset.go.split('/')[1]||page.replace(/\.html$/,'');
       const info=Object.values(window.ORO?.pages||{}).find(p=>p.slug===slug);
       if(info&&heading?.closest('article')&&heading.textContent.trim()===info.title.trim()){
-        const revision=spec.revisions?.[slug+'.html']||info.revised||info.mod;
-        dates(heading,info.date||spec.published,revision,l);
+        const key=slug+'.html';
+        dates(heading,key,l,info.date,info.revised||info.mod);
         const legacy=find('.sourcedate',heading.closest('article'));
-        if(legacy&&info.date&&revision){
+        if(legacy&&info.date&&(info.revised||info.mod||spec.revisions?.[key])){
           if(info.context&&legacy.textContent!==info.context)legacy.textContent=info.context;
           if(!info.context)legacy.hidden=true;
         }
       }
     }else if(spec.view==='journal'){
       const time=find('.byline > time[datetime]');
-      if(time)dates(heading,time.dateTime,spec.revisions?.[page],l,time);
-    }else if(spec.published&&(spec.view==='chapters'||page==='index.html')){
+      if(time)dates(heading,page,l,time.dateTime,null,time);
+    }else if(spec.view==='chapters'){
       const ch=find('#nav [data-ch][aria-current=page]')?.dataset.ch;
-      const path=ch==null?page:'lesson-'+String(Number(ch)+1).padStart(2,'0')+'-';
-      const key=Object.keys(spec.revisions||{}).find(item=>ch==null?item===path:item.startsWith(path));
-      const revised=key?spec.revisions[key]:null;
-      dates(heading,spec.published,revised,l);
+      let key=page;
+      if(ch!=null&&Number(ch)>=-1){
+        const prefix='lesson-'+String(Number(ch)+1).padStart(2,'0')+'-';
+        // An unmodified chapter must not inherit the introduction's revision.
+        key=Object.keys({...spec.publications,...spec.revisions}).find(item=>item.startsWith(prefix))||prefix;
+      }
+      dates(heading,key,l);
+    }else if(heading){
+      const meta=heading.nextElementSibling;
+      if(meta?.matches('.md-dates:not([data-key])')){
+        const times=meta.querySelectorAll('time[datetime]');
+        dates(heading,page,l,times[0]?.dateTime,times[1]?.dateTime);
+      }else if(page==='index.html'||heading.closest('article.reader')||spec.publications?.[page]){
+        dates(heading,page,l);
+      }
     }
     localDates(l);
   }
